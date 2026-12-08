@@ -1,0 +1,19 @@
+# PDFs are results, not sources: make builds them again
+build/
+*.pdf
+
+# Your words stay on your computer: only the sample is public
+data/*
+!data/sample/
+
+# Personal settings and files
+local.mk
+photo.jpg
+
+# Old per-document files, replaced by the Makefile
+/*-cv.tex
+/*-cv-dark.tex
+/*-cv-print.tex
+/*-letter.tex
+
+.DS_Store

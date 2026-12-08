@@ -1,0 +1,11 @@
+% Part of hasmikcv.cls
+\newcommand\cvnames{\ifx\@cvtitle\@empty\else{\display\fontsize{13}{14}\selectfont\MakeUppercase{\@cvtitle}} by\par\vspace{1.5mm}\fi
+  {\displayblack\fontsize{46}{42}\selectfont\MakeUppercase{\@cvname}\par}}
+% header, centred: an optional round photo, the name, one line, then the city (if set) and the contacts
+\newcommand\makecvheader{%
+  {\centering
+  \ifcvphoto\ifx\@cvphoto\@empty\else
+    \begin{tikzpicture}\node[circle,minimum size=26mm,inner sep=0,path picture={\node at (path picture bounding box.center){\includegraphics[width=26mm]{\@cvphoto}};}] {};\end{tikzpicture}\par\vspace{3mm}%
+  \fi\fi
+  \cvnames
+  \vspace{3mm}{\large\@cvrole\par}\vspace{2mm}{\mono\fontsize{8}{11.5}\selectfont\color{soft}\ifx\@cvcity\@empty\else\@cvcity\cvsep\fi\@cvcontacts\par}}\vspace{3.5mm}}

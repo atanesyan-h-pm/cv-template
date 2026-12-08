@@ -1,0 +1,9 @@
+% Part of hasmikcv.cls
+\ifcvmeasure\AtBeginDocument{\fontsize{9.2}{12}\selectfont\settowidth{\dimen0}{0}\dimen0=65\dimen0 \newgeometry{textwidth=\dimen0,hcentering,top=36pt,bottom=24pt}}\fi
+\AtBeginDocument{\fontsize{9.2}{12}\selectfont\color{ink}}
+\setlength\parindent{0pt} \setlength\parskip{0pt} \pagestyle{empty} \interlinepenalty=10000 \widowpenalty=10000 \clubpenalty=10000 \raggedright \hyphenpenalty=10000 \emergencystretch=2em
+\setlist[itemize]{label=\textbullet,leftmargin=1.1em,itemsep=1pt,topsep=2pt,parsep=0pt}
+
+% ---- the line at the top of every page: six colours, equal, hard edges, one unit high
+\AddToHook{shipout/background}{\put(0,0){\raisebox{-6pt}[0pt][0pt]{\hbox to 0pt{%
+  \@for\c:=pomegranate,apricot,sun,vine,sky,dusk\do{{\color{\c}\rule{.166667\paperwidth}{6pt}}}\hss}}}}

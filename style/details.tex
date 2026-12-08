@@ -1,0 +1,12 @@
+% Part of hasmikcv.cls
+% ---- details, set in data/*/details.tex
+\newcommand\cvname[1]{\def\@cvname{#1}}
+% document properties: only what the page itself says. \cvdoc is CV unless a file changes it first
+\providecommand\cvdoc{CV}
+\newcommand\cvsubject[1]{\hypersetup{pdfsubject={#1}}} \newcommand\cvkeywords[1]{\hypersetup{pdfkeywords={#1}}}
+\newcommand\cvmeta{\hypersetup{pdfauthor={\@cvname},pdftitle={\@cvname\ -- \@cvrole\ -- \cvdoc},pdflang={en},pdfdisplaydoctitle=true,bookmarksopen=true,keeppdfinfo}}
+\newcommand\cvtitle[1]{\def\@cvtitle{#1}} \newcommand\cvrole[1]{\def\@cvrole{#1}} \newcommand\cvcontacts[1]{\def\@cvcontacts{#1}} \newcommand\cvphoto[1]{\def\@cvphoto{#1}}
+% \cvcity{City, Country}: shown before the contacts; leave it out, or empty, to hide it
+\newcommand\cvcity[1]{\def\@cvcity{#1}}
+\def\@cvname{} \def\@cvtitle{} \def\@cvrole{} \def\@cvcontacts{} \def\@cvphoto{} \def\@cvcity{}
+\newcommand\cvsep{\hspace{.55em}\textperiodcentered\hspace{.55em plus .2em}}

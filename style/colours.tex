@@ -1,0 +1,14 @@
+% Part of hasmikcv.cls
+% ---- colours, the same values as src/styles/tokens.css
+\definecolor{black0}{HTML}{0B0B0A} \definecolor{white0}{HTML}{F5F5F2}
+\definecolor{red0}{HTML}{C8241B}   \definecolor{g4}{HTML}{474745}
+\definecolor{paperink}{HTML}{5D5D59}
+\definecolor{muted}{HTML}{B4B3AD} \definecolor{g8}{HTML}{D3D2CC}
+\definecolor{pomegranate}{HTML}{C62F26} \definecolor{apricot}{HTML}{E8892B} \definecolor{sun}{HTML}{EFC63A}
+\definecolor{vine}{HTML}{4E8F3A} \definecolor{sky}{HTML}{2F5FA8} \definecolor{dusk}{HTML}{6E3E8C}
+\ifcvprint
+  \colorlet{ink}{black0} \colorlet{soft}{paperink} \colorlet{panel}{g8} \colorlet{panelink}{black0}
+\else
+  \pagecolor{black0} \colorlet{ink}{white0} \colorlet{soft}{muted} \colorlet{panel}{g4} \colorlet{panelink}{white0}
+\fi
+\ifcvprint\colorlet{panelsoft}{g4}\else\colorlet{panelsoft}{g8}\fi

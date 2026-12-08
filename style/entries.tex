@@ -1,0 +1,17 @@
+% Part of hasmikcv.cls
+% ---- sections
+\newcount\cvbm \newcommand\cvbookmark[2]{\global\advance\cvbm1 \pdfbookmark[#1]{#2}{cv\the\cvbm}}
+\newcommand\cvsection[1]{\par\Needspace{60pt}\addvspace{12pt}{\color{panel}\hrule height 3pt}\cvbookmark{1}{#1}\vspace{6pt}{\display\fontsize{17}{18}\selectfont\MakeUppercase{#1}\par}\vspace{2mm}}
+% \job[now]{dates}{title}{organisation}{place}: a grey band, five units high; [now] adds the red edge, inside it
+\newsavebox\cvband
+\newcommand\job[5][]{\par\addvspace{9pt}\Needspace{84pt}\def\@now{#1}%
+  \sbox\cvband{\fboxsep=3pt\colorbox{panel}{\hspace{6pt}\parbox[c][24pt][c]{\dimexpr\linewidth-12pt\relax}{\raggedright\color{panelink}%
+    {\display\fontsize{12.5}{13}\selectfont\MakeUppercase{#3}\par}%
+    \fontsize{9.2}{11}\selectfont\textbf{#4}\ifx\relax#5\relax\else, #5\fi\cvsep{\mono\fontsize{8}{11}\selectfont\color{panelsoft}#2}\par}}}%
+  \leavevmode\rlap{\usebox\cvband}\ifx\@now\@empty\else{\color{red0}\rule[-\dp\cvband]{3pt}{\dimexpr\ht\cvband+\dp\cvband\relax}}\fi\hfill\null\par\nobreak\vspace{3pt}}
+\newcommand\entry[3]{\par\addvspace{1.5mm}\textbf{#2}, {#3}\cvsep\meta{#1}\par}
+\newcommand\facts[2]{\par\addvspace{1.1mm}\meta{#1:}\ #2\par}
+\newcommand\more[1]{\ifcvshort\else#1\fi}
+\newcommand\blurb[1]{{\fontsize{8.6}{12}\selectfont\color{soft}#1\par}\nobreak}
+% a grey panel for the one thing worth remembering
+\newcommand\panelbox[1]{\par\vspace{2mm}{\fboxsep=3.2mm\colorbox{panel}{\parbox{\dimexpr\linewidth-6.4mm\relax}{\color{panelink}#1}}}\par}
